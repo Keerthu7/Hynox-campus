@@ -20,7 +20,7 @@ const SchoolPrograms = () => {
       icon: "⚡",
       title: "GenAI One-Day Bootcamp",
       description:
-        "A high-energy 2.5-hour hands-on GenAI session for Grade 6–12 students. No laptops needed. Just a projector and curious students.",
+        "A high-energy hands-on GenAI session for Grade 6–12 students. No laptops needed. Just a projector and curious students.",
       highlights: ["✦ One Day", "✦ No Laptops", "✦ Certificate"],
       highlightColor: "text-[#1E40AF]",
       cardStyle: "border-[#1E40AF] bg-[#F8FAFF]",

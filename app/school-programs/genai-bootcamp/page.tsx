@@ -15,7 +15,6 @@ const ACTS = [
   {
     act: "Act 1",
     title: "WOW THEM",
-    duration: "45 mins",
     icon: <Rocket className="w-5 h-5" />,
     color: "text-amber-700",
     bg: "bg-amber-50",
@@ -26,7 +25,6 @@ const ACTS = [
   {
     act: "Act 2",
     title: "INVOLVE THEM",
-    duration: "60 mins",
     icon: <Zap className="w-5 h-5" />,
     color: "text-teal-700",
     bg: "bg-teal-50",
@@ -37,7 +35,6 @@ const ACTS = [
   {
     act: "Act 3",
     title: "EMPOWER THEM",
-    duration: "45 mins",
     icon: <Shield className="w-5 h-5" />,
     color: "text-violet-700",
     bg: "bg-violet-50",
@@ -136,7 +133,7 @@ const GenAIBootcamp = () => {
                 GenAI Bootcamp for <br /><span className="text-[#00C365]">School Students</span>
               </h1>
               <p className="text-[#94a3b8] text-base md:text-xl font-medium mb-10 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="400">
-                2.5 Hours. No Laptops. Real AI Skills. <br />
+                One Day. No Laptops. Real AI Skills. <br />
                 A high-energy session designed for curious minds.
               </p>
               <div data-aos="fade-up" data-aos-delay="600" className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -189,9 +186,6 @@ const GenAIBootcamp = () => {
                   </div>
                   <span className={`text-[9px] font-black uppercase tracking-widest ${a.color} block mb-2`}>{a.act}</span>
                   <h3 className="text-lg font-bold text-[#0F172A] mb-3">{a.title}</h3>
-                  <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 mb-4`}>
-                    {a.duration}
-                  </span>
                   <p className="text-slate-600 text-sm leading-relaxed font-medium">{a.description}</p>
                 </div>
               ))}
@@ -311,7 +305,7 @@ const GenAIBootcamp = () => {
                 Ready to Bring GenAI to <br />Your Students?
               </h2>
               <p className="text-white/80 text-base md:text-xl font-medium mb-10 max-w-xl mx-auto">
-                No laptops. No complexity. Just 2.5 hours that your students will never forget.
+                No laptops. No complexity. Just a session that your students will never forget.
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
                 <Link href="/contact">

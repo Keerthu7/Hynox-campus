@@ -282,7 +282,7 @@ const GenerativeAiInternship = () => {
                             </div>
                             <h4 className="text-base font-bold text-slate-800 mb-1">Standard</h4>
                             <div className="flex items-baseline gap-1 mb-3">
-                               <span className="text-2xl font-black text-black">₹1999</span>
+                               <span className="text-2xl font-black text-black">₹8999</span>
                                <span className="text-slate-500 text-[10px]">/only</span>
                             </div>
                             <ul className="space-y-1.5 mb-4">
@@ -306,7 +306,7 @@ const GenerativeAiInternship = () => {
                             </div>
                             <h4 className="text-base font-bold text-white mb-1">Premium + Cert</h4>
                             <div className="flex items-baseline gap-1 mb-3">
-                               <span className="text-2xl font-black text-[#00C365]">₹2999</span>
+                               <span className="text-2xl font-black text-[#00C365]">₹14999</span>
                             </div>
                             <ul className="space-y-1.5 mb-4">
                                <li className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
@@ -347,7 +347,7 @@ const GenerativeAiInternship = () => {
                               </div>
                               <div className="text-center w-full">
                                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-0.5 block">Payable Amount</span>
-                                <span className="text-xl font-black text-black font-poppins block mb-3">₹{selectedOption === 'standard' ? '1999' : '2999'}</span>
+                                <span className="text-xl font-black text-black font-poppins block mb-3">₹{selectedOption === 'standard' ? '8999' : '14999'}</span>
                                 
                                 <div className="text-left mb-3">
                                   <label className="text-[10px] font-bold text-slate-700 ml-1 mb-1 block uppercase tracking-wider">Step 1: Enter UTR / Trans ID</label>
