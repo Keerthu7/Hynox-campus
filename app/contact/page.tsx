@@ -155,7 +155,7 @@ export default function ContactPage() {
                       id="phone" 
                       name="phone"
                       type="tel"
-                      placeholder="98765 43210"
+                      placeholder="00000 00000"
                       className="w-full bg-white border-slate-200 h-12 rounded-xl text-slate-900 focus-visible:ring-[#00C365] shadow-sm"
                       required 
                     />
@@ -218,24 +218,35 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-            <div className="flex items-center gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="600">
-              <div className="flex items-center justify-center shrink-0 w-10 h-10 md:w-12 md:h-12 text-slate-900 border-2 border-slate-900 rounded-xl">
-                <Phone size={20} />
+          <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2">
+            <div className="flex items-center gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg hover:shadow-xl rounded-[24px] transition-all" data-aos="fade-up" data-aos-delay="600">
+              <div className="flex items-center justify-center shrink-0 w-12 h-12 text-[#00C365] bg-[#00C365]/10 rounded-2xl">
+                <Phone size={24} />
               </div>
-              <span className="font-bold text-slate-900 text-sm md:text-base">(+91)  88070 01442</span>
+              <div>
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Phone</p>
+                <span className="font-bold text-slate-900 text-base md:text-lg">(+91) 88070 01442</span>
+              </div>
             </div>
-            <div className="flex items-center gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="700">
-              <div className="flex items-center justify-center shrink-0 w-10 h-10 md:w-12 md:h-12 text-slate-900 border-2 border-slate-900 rounded-xl">
-                <Mail size={20} />
+            <div className="flex items-center gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg hover:shadow-xl rounded-[24px] transition-all" data-aos="fade-up" data-aos-delay="700">
+              <div className="flex items-center justify-center shrink-0 w-12 h-12 text-[#00C365] bg-[#00C365]/10 rounded-2xl">
+                <Mail size={24} />
               </div>
-              <span className="font-bold text-slate-900 text-sm md:text-base break-all">hello.hynoxcampus@gmail.com</span>
+              <div>
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Email</p>
+                <span className="font-bold text-slate-900 text-base md:text-lg">hello.hynoxcampus@gmail.com</span>
+              </div>
             </div>
-            <div className="flex items-center gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg rounded-2xl" data-aos="fade-up" data-aos-delay="800">
-              <div className="flex items-center justify-center shrink-0 w-10 h-10 md:w-12 md:h-12 text-slate-900 border-2 border-slate-900 rounded-xl">
-                <MapPin size={20} />
+            <div className="flex items-start gap-4 p-5 md:p-6 bg-white border border-slate-100 shadow-lg hover:shadow-xl rounded-[24px] md:col-span-2 transition-all" data-aos="fade-up" data-aos-delay="800">
+              <div className="flex items-center justify-center shrink-0 w-12 h-12 text-[#00C365] bg-[#00C365]/10 rounded-2xl">
+                <MapPin size={24} />
               </div>
-              <span className="font-bold text-slate-900 text-sm md:text-base">Coimbatore</span>
+              <div>
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Office Address</p>
+                <span className="font-bold text-slate-900 text-base md:text-lg leading-relaxed">
+                  3rd Floor, Sri Govindaraj Tower, 38/4, Father Randy St, R.S. Puram, Coimbatore, Tamil Nadu 641002
+                </span>
+              </div>
             </div>
           </div>
         </div>

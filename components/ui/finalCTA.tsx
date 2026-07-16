@@ -54,7 +54,7 @@ export default function FinalCTA() {
               size="lg" 
               className="bg-[#00C365] text-white hover:bg-[#00A855] font-semibold h-14 px-8 text-base rounded-xl shadow-[0_0_20px_rgba(0,195,101,0.3)] hover:shadow-[0_0_30px_rgba(0,195,101,0.5)] transition-all duration-300 w-full sm:w-auto"
             >
-              <Link href="/audience">
+              <Link href="https://www.linkedin.com/company/112427831/" target="_blank" rel="noopener noreferrer">
                 Join Hynox Campus
                 <ArrowRight size={20} className="ml-2" />
               </Link>
@@ -65,7 +65,7 @@ export default function FinalCTA() {
               asChild
               size="lg" 
               variant="outline" 
-              className="h-14 px-8 text-base rounded-xl border-white/20 text-white hover:bg-white/10 bg-transparent backdrop-blur-sm w-full sm:w-auto"
+              className="h-14 px-8 text-base rounded-xl border-white/20 text-white hover:text-white hover:bg-white/10 bg-transparent backdrop-blur-sm w-full sm:w-auto"
             >
               <Link href="/contact">
                 Talk to Our Team

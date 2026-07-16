@@ -84,7 +84,12 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Contact Information</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Safety & Compliance</h2>
+              <p><strong>Safety & Compliance Note:</strong> All sessions will be conducted in a safe, age-appropriate and educational manner.</p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Contact Information</h2>
               <p>For any privacy-related inquiries, please reach out to us at:</p>
               <p className="mt-4 font-semibold text-[#00C365]">hello.hynoxcampus@gmail.com</p>
             </section>

@@ -59,14 +59,9 @@ const GenerativeAiInternship = () => {
   // Flow State
   const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success'>('idle')
   const [showPricing, setShowPricing] = useState(false)
-  const [showPayment, setShowPayment] = useState(false)
   const [selectedOption, setSelectedOption] = useState<'standard' | 'premium' | null>(null)
-  const [paymentStatus, setPaymentStatus] = useState<'idle' | 'processing' | 'success'>('idle')
+  const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'processing' | 'success'>('idle')
   const [pendingFormData, setPendingFormData] = useState<FormData | null>(null)
-  const [utrNumber, setUtrNumber] = useState('')
-  const [utrError, setUtrError] = useState(false)
-  const [screenshotFile, setScreenshotFile] = useState<File | null>(null)
-  const [screenshotError, setScreenshotError] = useState(false)
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -81,37 +76,13 @@ const GenerativeAiInternship = () => {
     }, 800)
   }
 
-  const handleSelectOption = (option: 'standard' | 'premium') => {
-    setSelectedOption(option)
-    setShowPricing(false)
-    setShowPayment(true)
-  }
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setScreenshotFile(e.target.files[0])
-      setScreenshotError(false)
-    }
-  }
-
-  const handlePaymentComplete = async () => {
-    let hasError = false
-    
-    if (!utrNumber || utrNumber.length < 10) {
-      setUtrError(true)
-      hasError = true
-    }
-    
-    if (!screenshotFile) {
-      setScreenshotError(true)
-      hasError = true
+  const submitApplication = async () => {
+    if (!selectedOption) {
+      alert("Please select a package to continue.");
+      return;
     }
 
-    if (hasError) return
-
-    setUtrError(false)
-    setScreenshotError(false)
-    setPaymentStatus('processing')
+    setSubmissionStatus('processing');
 
     if (pendingFormData) {
       const fullname = pendingFormData.get('fullname') as string
@@ -132,7 +103,6 @@ const GenerativeAiInternship = () => {
         domain: domain,
         experience: experience,
         package: pkg,
-        utr_number: utrNumber,
         _subject: `New Internship Application: ${domain} - ${fullname}`,
         _template: "table",
         _captcha: "false"
@@ -149,16 +119,16 @@ const GenerativeAiInternship = () => {
         })
 
         if (response.ok) {
-          setShowPayment(false)
+          setShowPricing(false)
           setFormStatus('success')
         } else {
           alert("Submission failed. Please try again.")
-          setPaymentStatus('idle')
+          setSubmissionStatus('idle')
         }
       } catch (error) {
         console.error("Submission error:", error)
         alert("Submission failed. Please check internet.")
-        setPaymentStatus('idle')
+        setSubmissionStatus('idle')
       }
     }
   }
@@ -198,10 +168,7 @@ const GenerativeAiInternship = () => {
                 >
                   Apply Now
                 </Button>
-                <button className="flex items-center justify-center gap-2 text-white font-bold text-sm md:text-base px-6 hover:text-[#00C365] transition-colors">
-                  <PlayCircle className="w-4 h-4 md:w-5 h-5 text-[#00C365]" />
-                  <span>Watch Curriculum Video</span>
-                </button>
+
               </div>
             </div>
           </div>
@@ -270,150 +237,81 @@ const GenerativeAiInternship = () => {
                {showPricing && (
                  <div className="absolute inset-0 z-[100] bg-white/95 backdrop-blur-md rounded-[24px] flex items-center justify-center p-4 md:p-8 animate-in fade-in zoom-in duration-300">
                     <div className="w-full max-w-lg">
-                       <h3 className="text-lg md:text-xl font-bold text-center text-[#0F172A] mb-6">Select Your Enrollment Package</h3>
-                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                          {/* Standard Option */}
-                          <div 
-                            onClick={() => handleSelectOption('standard')}
-                            className="bg-zinc-50 border-2 border-slate-100 rounded-xl p-5 hover:border-[#00C365] hover:bg-white hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden"
-                          >
-                            <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-                              <Zap className="w-6 h-6" />
-                            </div>
-                            <h4 className="text-base font-bold text-slate-800 mb-1">Standard</h4>
-                            <div className="flex items-baseline gap-1 mb-3">
-                               <span className="text-2xl font-black text-black">₹8999</span>
-                               <span className="text-slate-500 text-[10px]">/only</span>
-                            </div>
-                            <ul className="space-y-1.5 mb-4">
-                               <li className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
-                                 <CheckCircle className="w-3 h-3 text-[#00C365]" /> 9-Month Program
-                               </li>
-                               <li className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
-                                 <CheckCircle className="w-3 h-3 text-[#00C365]" /> Project Reviews
-                               </li>
-                            </ul>
-                            <Button className="w-full h-9 rounded-lg bg-white border border-slate-200 text-black font-bold group-hover:bg-black group-hover:text-white transition-colors text-xs">Select Package</Button>
-                          </div>
-
-                          {/* Premium Option */}
-                          <div 
-                            onClick={() => handleSelectOption('premium')}
-                            className="bg-black border-2 border-zinc-800 rounded-xl p-5 hover:border-[#00C365] hover:shadow-[0_16px_32px_-8px_rgba(0,195,101,0.2)] transition-all cursor-pointer group relative overflow-hidden"
-                          >
-                            <div className="absolute -top-1 -right-1 bg-[#00C365] text-white text-[8px] font-black uppercase tracking-tighter px-2.5 py-0.5 rounded-bl-lg z-20">
-                              Recommended
-                            </div>
-                            <h4 className="text-base font-bold text-white mb-1">Premium + Cert</h4>
-                            <div className="flex items-baseline gap-1 mb-3">
-                               <span className="text-2xl font-black text-[#00C365]">₹14999</span>
-                            </div>
-                            <ul className="space-y-1.5 mb-4">
-                               <li className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
-                                 <CheckCircle className="w-3 h-3 text-[#00C365]" /> All Standard Perks
-                               </li>
-                               <li className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
-                                 <CheckCircle className="w-3 h-3 text-[#00C365]" /> Placement Assistance
-                               </li>
-                            </ul>
-                            <Button className="w-full h-9 rounded-lg bg-[#00C365] hover:bg-white hover:text-black text-white font-bold transition-colors text-xs">Select Package</Button>
-                          </div>
-                       </div>
-                       <button onClick={() => setShowPricing(false)} className="mt-6 text-slate-400 hover:text-black text-[11px] font-bold flex items-center gap-2 mx-auto decoration-dotted underline underline-offset-4">
-                         Go back to form
-                       </button>
-                    </div>
-                 </div>
-               )}
-
-               {/* MODAL 2: PAYMENT SCREEN */}
-               {showPayment && (
-                 <div className="absolute inset-0 z-[110] bg-white rounded-[24px] flex items-center justify-center p-4 md:p-8 animate-in slide-in-from-bottom-4 duration-500">
-                    <div className="w-full max-w-[320px] text-center">
-                       {paymentStatus === 'idle' ? (
-                         <>
-                           <h3 className="text-lg font-bold text-[#0F172A] mb-1">Complete Your Payment</h3>
-                           <p className="text-slate-400 mb-4 text-xs font-medium">Scan the QR code below using any UPI app</p>
-                           
-                           <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl mb-4 flex flex-col items-center">
-                              <div className="relative w-32 h-32 bg-white rounded-lg shadow-inner flex items-center justify-center overflow-hidden mb-3 p-1.5">
-                                <Image 
-                                  src={selectedOption === 'standard' ? "/images/199.jpg" : "/images/298.jpg"} 
-                                  alt="UPI Payment QR" 
-                                  width={120} 
-                                  height={120}
-                                  className="object-contain"
-                                />
-                              </div>
-                              <div className="text-center w-full">
-                                <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-0.5 block">Payable Amount</span>
-                                <span className="text-xl font-black text-black font-poppins block mb-3">₹{selectedOption === 'standard' ? '8999' : '14999'}</span>
-                                
-                                <div className="text-left mb-3">
-                                  <label className="text-[10px] font-bold text-slate-700 ml-1 mb-1 block uppercase tracking-wider">Step 1: Enter UTR / Trans ID</label>
-                                  <input 
-                                    type="text" 
-                                    value={utrNumber}
-                                    onChange={(e) => {
-                                      setUtrNumber(e.target.value);
-                                      if (e.target.value.length >= 10) setUtrError(false);
-                                    }}
-                                    placeholder="12-digit UPI Transaction ID"
-                                    className={`w-full bg-white border ${utrError ? 'border-red-500' : 'border-slate-200'} rounded-lg px-3 py-2 text-slate-900 focus:ring-2 focus:ring-[#00C365]/20 focus:border-[#00C365] outline-none transition-all placeholder:text-slate-300 text-xs font-medium`}
-                                  />
-                                  {utrError && <p className="text-[9px] text-red-500 mt-1 font-bold ml-1">Please enter a valid 12-digit UTR number</p>}
-                                </div>
-
-                                <div className="text-left">
-                                  <label className="text-[10px] font-bold text-slate-700 ml-1 mb-1 block uppercase tracking-wider">Step 2: Upload Screenshot</label>
-                                  <div className={`relative group border-2 border-dashed ${screenshotError ? 'border-red-500 bg-red-50/30' : 'border-slate-200 bg-white'} rounded-xl p-3 transition-all hover:bg-slate-50`}>
-                                    <input 
-                                      type="file" 
-                                      accept="image/*"
-                                      onChange={handleFileChange}
-                                      className="absolute inset-0 opacity-0 cursor-pointer z-10"
-                                    />
-                                    <div className="flex items-center gap-3">
-                                      <div className={`w-8 h-8 rounded-lg ${screenshotFile ? 'bg-[#00C365]/10 text-[#00C365]' : 'bg-slate-100 text-slate-400'} flex items-center justify-center`}>
-                                        <Download className="w-4 h-4" />
-                                      </div>
-                                      <div className="flex-1 min-w-0">
-                                        <p className="text-[10px] font-bold text-slate-900 truncate">
-                                          {screenshotFile ? screenshotFile.name : "Choose Payment Screenshot"}
-                                        </p>
-                                        <p className="text-[9px] text-slate-400">JPG, PNG up to 5MB</p>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  {screenshotError && <p className="text-[9px] text-red-500 mt-1 font-bold ml-1">Please upload your payment screenshot</p>}
-                                </div>
-                              </div>
-                           </div>
-
-                           <Button 
-                             onClick={handlePaymentComplete}
-                             className="w-full h-11 bg-black hover:bg-zinc-900 text-white font-bold text-sm rounded-lg shadow-lg"
-                           >
-                             I've Paid — Complete Registration
-                           </Button>
-                           <button onClick={() => { setShowPayment(false); setShowPricing(true); }} className="mt-3 text-slate-400 hover:text-black text-[10px] font-bold">
-                             Change Package
-                           </button>
-                         </>
-                       ) : paymentStatus === 'processing' ? (
+                       {submissionStatus === 'processing' ? (
                          <div className="flex flex-col items-center py-16">
                            <Loader2 className="w-12 h-12 text-[#00C365] animate-spin mb-4" />
-                           <h3 className="text-xl font-bold text-[#0F172A]">Verifying Payment...</h3>
-                           <p className="text-slate-500 mt-2 text-sm font-medium">Please wait while we confirm your transaction</p>
+                           <h3 className="text-xl font-bold text-[#0F172A]">Submitting Application...</h3>
+                           <p className="text-slate-500 mt-2 text-sm font-medium">Please wait while we process your request</p>
                          </div>
                        ) : (
-                         <div className="flex flex-col items-center py-8 animate-in zoom-in duration-500">
-                           <div className="w-16 h-16 bg-[#00C365]/10 rounded-full flex items-center justify-center mb-4 text-[#00C365]">
-                             <CheckCircle className="w-8 h-8" />
+                         <>
+                           <h3 className="text-lg md:text-xl font-bold text-center text-[#0F172A] mb-6">Select Your Enrollment Package</h3>
+                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                              {/* Standard Option */}
+                              <div 
+                                onClick={() => setSelectedOption('standard')}
+                                className={`bg-zinc-50 border-2 ${selectedOption === 'standard' ? 'border-[#00C365] shadow-lg shadow-[#00C365]/20 bg-white' : 'border-slate-100'} rounded-xl p-5 hover:border-[#00C365] hover:bg-white hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden`}
+                              >
+                                <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                                  <Zap className="w-6 h-6" />
+                                </div>
+                                <h4 className="text-base font-bold text-slate-800 mb-1">Standard</h4>
+                                <div className="flex items-baseline gap-1 mb-3">
+                                   <span className="text-2xl font-black text-black">₹8999</span>
+                                   <span className="text-slate-500 text-[10px]">/only</span>
+                                </div>
+                                <ul className="space-y-1.5 mb-4">
+                                   <li className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
+                                     <CheckCircle className={`w-3 h-3 ${selectedOption === 'standard' ? 'text-[#00C365]' : 'text-slate-300'}`} /> 9-Month Program
+                                   </li>
+                                   <li className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
+                                     <CheckCircle className={`w-3 h-3 ${selectedOption === 'standard' ? 'text-[#00C365]' : 'text-slate-300'}`} /> Project Reviews
+                                   </li>
+                                </ul>
+                                <div className={`w-full h-9 rounded-lg flex items-center justify-center font-bold text-xs transition-colors ${selectedOption === 'standard' ? 'bg-[#00C365] text-white' : 'bg-slate-200 text-slate-500 group-hover:bg-slate-300'}`}>
+                                  {selectedOption === 'standard' ? 'Selected' : 'Select'}
+                                </div>
+                              </div>
+
+                              {/* Premium Option */}
+                              <div 
+                                onClick={() => setSelectedOption('premium')}
+                                className={`bg-black border-2 ${selectedOption === 'premium' ? 'border-[#00C365] shadow-[0_16px_32px_-8px_rgba(0,195,101,0.4)] scale-[1.02]' : 'border-zinc-800'} rounded-xl p-5 hover:border-[#00C365] hover:shadow-[0_16px_32px_-8px_rgba(0,195,101,0.2)] transition-all cursor-pointer group relative overflow-hidden`}
+                              >
+                                <div className="absolute -top-1 -right-1 bg-[#00C365] text-white text-[8px] font-black uppercase tracking-tighter px-2.5 py-0.5 rounded-bl-lg z-20">
+                                  Recommended
+                                </div>
+                                <h4 className="text-base font-bold text-white mb-1">Premium + Cert</h4>
+                                <div className="flex items-baseline gap-1 mb-3">
+                                   <span className="text-2xl font-black text-[#00C365]">₹14999</span>
+                                </div>
+                                <ul className="space-y-1.5 mb-4">
+                                   <li className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
+                                     <CheckCircle className={`w-3 h-3 ${selectedOption === 'premium' ? 'text-[#00C365]' : 'text-zinc-600'}`} /> All Standard Perks
+                                   </li>
+                                   <li className="flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
+                                     <CheckCircle className={`w-3 h-3 ${selectedOption === 'premium' ? 'text-[#00C365]' : 'text-zinc-600'}`} /> Placement Assistance
+                                   </li>
+                                </ul>
+                                <div className={`w-full h-9 rounded-lg flex items-center justify-center font-bold text-xs transition-colors ${selectedOption === 'premium' ? 'bg-[#00C365] text-white' : 'bg-zinc-800 text-zinc-400 group-hover:bg-zinc-700'}`}>
+                                  {selectedOption === 'premium' ? 'Selected' : 'Select'}
+                                </div>
+                              </div>
                            </div>
-                           <h3 className="text-2xl font-black text-[#0F172A] mb-2">Payment Successful!</h3>
-                           <p className="text-slate-500 text-sm font-medium">Completing your registration...</p>
-                         </div>
+                           
+                           <div className="mt-8 flex flex-col items-center">
+                             <Button 
+                               onClick={submitApplication}
+                               disabled={!selectedOption}
+                               className={`w-full max-w-xs h-12 font-bold text-base rounded-xl transition-all ${selectedOption ? 'bg-[#00C365] hover:bg-[#00A855] text-white shadow-lg' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+                             >
+                               Submit Application
+                             </Button>
+                             <button onClick={() => setShowPricing(false)} className="mt-4 text-slate-400 hover:text-black text-[11px] font-bold flex items-center gap-2 decoration-dotted underline underline-offset-4">
+                               Go back to form
+                             </button>
+                           </div>
+                         </>
                        )}
                     </div>
                  </div>
@@ -432,7 +330,7 @@ const GenerativeAiInternship = () => {
                     <Link href="/internship">
                       <Button className="h-11 px-8 rounded-xl bg-black text-white font-bold transition-all active:scale-95">Explore More</Button>
                     </Link>
-                    <Button onClick={() => { setFormStatus('idle'); setShowPricing(false); setShowPayment(false); setPaymentStatus('idle'); }} variant="outline" className="h-11 border-slate-200 rounded-xl px-8 font-bold">Register Again</Button>
+                    <Button onClick={() => { setFormStatus('idle'); setShowPricing(false); setSelectedOption(null); setSubmissionStatus('idle'); }} variant="outline" className="h-11 border-slate-200 rounded-xl px-8 font-bold">Register Again</Button>
                    </div>
                  </div>
                ) : (
@@ -465,7 +363,7 @@ const GenerativeAiInternship = () => {
                          required
                          name="phone"
                          type="tel" 
-                         placeholder="+91 98765 43210"
+                         placeholder="+91 00000 00000"
                          className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-5 py-3 md:py-3.5 text-slate-900 focus:ring-2 focus:ring-[#00C365]/10 focus:border-[#00C365] outline-none transition-all placeholder:text-slate-400 text-sm"
                        />
                      </div>

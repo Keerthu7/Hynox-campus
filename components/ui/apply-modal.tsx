@@ -158,7 +158,7 @@ export default function ApplyModal({ isOpen, onClose, onSuccess }: ApplyModalPro
                     )}
                   </div>
                   <input 
-                    type="tel" placeholder="98765 43210" value={formData.mobile}
+                    type="tel" placeholder="00000 00000" value={formData.mobile}
                     onChange={(e) => handleChange("mobile", e.target.value)}
                     className="flex-1 px-4 py-3 text-sm outline-none bg-transparent"
                   />

@@ -30,6 +30,36 @@ const SchoolPrograms = () => {
       aosDelay: 200,
     },
     {
+      tag: "NEW",
+      tagStyle: "bg-indigo-100 text-indigo-700 border-indigo-700",
+      icon: "⚡",
+      title: "GenAI Two-Day Bootcamp",
+      description:
+        "A deeper dive into Generative AI for Grade 6–12 students. Hands-on exploration of AI tools and real-world use cases.",
+      highlights: ["✦ Two Days", "✦ Deep Dive", "✦ Certificate"],
+      highlightColor: "text-indigo-700",
+      cardStyle: "border-indigo-700 bg-indigo-50/50",
+      link: "/school-programs/genai-two-day-bootcamp",
+      btnClass: "bg-indigo-700 hover:bg-indigo-800",
+      btnLabel: "Know More",
+      aosDelay: 300,
+    },
+    {
+      tag: "NEW",
+      tagStyle: "bg-violet-100 text-violet-700 border-violet-700",
+      icon: "⚡",
+      title: "GenAI Three-Day Bootcamp",
+      description:
+        "The ultimate GenAI experience for Grade 6–12 students. Master AI concepts and build interactive mini-projects.",
+      highlights: ["✦ Three Days", "✦ Projects", "✦ Certificate"],
+      highlightColor: "text-violet-700",
+      cardStyle: "border-violet-700 bg-violet-50/50",
+      link: "/school-programs/genai-three-day-bootcamp",
+      btnClass: "bg-violet-700 hover:bg-violet-800",
+      btnLabel: "Know More",
+      aosDelay: 400,
+    },
+    {
       tag: "STRUCTURED",
       tagStyle: "bg-[#D1FAE5] text-[#00C365] border-[#00C365]",
       icon: "🗓",
@@ -42,7 +72,7 @@ const SchoolPrograms = () => {
       link: "/school-programs/stem-future-skills",
       btnClass: "bg-[#00C365] hover:bg-[#00ad58]",
       btnLabel: "Know More",
-      aosDelay: 400,
+      aosDelay: 500,
     },
   ]
 
@@ -60,7 +90,7 @@ const SchoolPrograms = () => {
       />
 
       <main className="relative z-10 flex-grow pt-28 pb-16">
-        <section className="container mx-auto px-6 max-w-5xl">
+        <section className="container mx-auto px-6 max-w-[1400px]">
           {/* Section Header */}
           <div className="text-center mb-12" data-aos="fade-up">
             <span className="text-[10px] font-bold tracking-[0.4em] text-[#00C365] uppercase mb-3 block">Our Offerings</span>
@@ -72,8 +102,8 @@ const SchoolPrograms = () => {
             </p>
           </div>
 
-          {/* Two Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+          {/* Four Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full mx-auto">
             {programs.map((program, index) => (
               <div
                 key={index}

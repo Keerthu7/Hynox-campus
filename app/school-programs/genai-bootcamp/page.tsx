@@ -6,6 +6,7 @@ import SchoolHeader from "@/components/SchoolHeader"
 import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { CheckCircle, Zap, Shield, Rocket, Download } from "lucide-react"
+import { AgendaAccordion } from "@/components/AgendaAccordion"
 import AOS from "aos"
 import "aos/dist/aos.css"
 
@@ -13,61 +14,55 @@ import "aos/dist/aos.css"
 
 const ACTS = [
   {
-    act: "Act 1",
-    title: "WOW THEM",
+    act: "Part 1",
+    title: "AI Foundations",
     icon: <Rocket className="w-5 h-5" />,
     color: "text-amber-700",
     bg: "bg-amber-50",
     border: "border-amber-500",
-    description:
-      "Live GenAI demos that genuinely surprise students. AI writes about their school. AI translates. AI generates images and songs. Students lean forward from the very first minute.",
+    description: "Intro to AI, identifying AI in real life, and understanding different types of AI (Rule-Based vs Learning-Based).",
   },
   {
-    act: "Act 2",
-    title: "INVOLVE THEM",
+    act: "Part 2",
+    title: "GenAI & Tools",
     icon: <Zap className="w-5 h-5" />,
     color: "text-teal-700",
     bg: "bg-teal-50",
     border: "border-teal-500",
-    description:
-      "3 rounds of hands-on activities — Prompt Battle, Predict the AI and Real vs Fake challenge. Every student writes, participates and thinks actively.",
+    description: "Dive into Generative AI, master prompt engineering, and watch live demos of AI generating text, images, and more.",
   },
   {
-    act: "Act 3",
-    title: "EMPOWER THEM",
+    act: "Part 3",
+    title: "Project & Ethics",
     icon: <Shield className="w-5 h-5" />,
     color: "text-violet-700",
     bg: "bg-violet-50",
     border: "border-violet-500",
-    description:
-      "Students design their own GenAI product idea, pitch it to the class in 45 seconds and receive a certificate of completion with their idea name on it.",
+    description: "Guided hands-on session to build a simple AI application. Learn the importance of responsible and ethical AI usage.",
   },
 ];
 
-const TIERS = [
+const OUTCOMES = [
   {
-    name: "Junior Innovators",
-    grade: "Grade 6 – 7",
+    title: "AI Demystified",
     color: "text-emerald-700",
     bg: "bg-emerald-50",
     border: "border-emerald-500",
-    focus: "Fun, stories and AI in daily life. Spark curiosity and excitement around AI.",
+    desc: "Understand what Artificial Intelligence is, how it works, and identify AI applications in everyday life.",
   },
   {
-    name: "Tech Explorers",
-    grade: "Grade 8 – 9",
+    title: "Prompt Mastery",
     color: "text-amber-700",
     bg: "bg-amber-50",
     border: "border-amber-500",
-    focus: "How AI works, prompt engineering and hands-on AI tools. Build real understanding.",
+    desc: "Write effective prompts, observe outputs live, and understand how tools like ChatGPT actually work.",
   },
   {
-    name: "Future Builders",
-    grade: "Grade 10 – 12",
+    title: "Hands-on Project",
     color: "text-violet-700",
     bg: "bg-violet-50",
     border: "border-violet-500",
-    focus: "LLMs, AI careers, prompt engineering and designing a real AI startup concept.",
+    desc: "Build a simple AI application (like a Story Generator) and develop awareness of responsible AI usage.",
   },
 ];
 
@@ -88,20 +83,93 @@ const SCHOOL_BENEFITS = [
 ];
 
 const PROGRAM_DETAILS = [
-  ["Duration",        "1 day", "bg-[#00C365]/5"],
-  ["Grade",           "Grade 6 to 12", "bg-white"],
-  ["Batch Size",      "25 to 60 Students", "bg-[#00C365]/5"],
-  ["Infrastructure",  "Projector only", "bg-white"],
-  ["Certification",   "Yes — per participant", "bg-[#00C365]/5"],
-  ["Availability",    "Weekdays and Weekends", "bg-white"],
+  ["Duration",        "1-Day (Full Day)", "bg-[#00C365]/5"],
+  ["Audience",        "Grade 6 to Grade 9", "bg-white"],
+  ["Level",           "Beginner Friendly", "bg-[#00C365]/5"],
+  ["Mode",            "Offline (In-Campus)", "bg-white"],
+  ["Format",          "Interactive + Activity-Based", "bg-[#00C365]/5"],
+  ["Trainer",         "Industry Professional", "bg-white"],
 ];
 
 const STEPS = [
   "Fill the Partnership Request Form",
   "Our team will contact you within 24h",
-  "We align on session date & tier",
+  "We align on session date & logistics",
   "Session delivered by facilitator",
   "Feedback report shared with school",
+];
+
+const AGENDA_SESSIONS = [
+  {
+    id: "session-1",
+    title: "Session 1 | Introduction to Artificial Intelligence",
+    topics: [
+      "What is Artificial Intelligence? — real vs movie AI",
+      "Human intelligence vs Machine intelligence",
+      "How AI works: data, patterns and predictions",
+      "Input → Processing → Output concept with live examples"
+    ],
+    activity: "Discussion: If you could build a smart machine, what problem would you solve in your school?"
+  },
+  {
+    id: "session-2",
+    title: "Session 2 | AI in Real Life — It's Already Around You",
+    topics: [
+      "Voice assistants — Alexa, Siri, Google Assistant",
+      "Recommendation systems — YouTube, Netflix, Swiggy",
+      "Face recognition — phones, security cameras",
+      "Navigation and traffic prediction — Google Maps",
+      "Chatbots — customer service, WhatsApp bots"
+    ],
+    activity: "Students list 5 AI features they have used in the last 24 hours — compare lists with the class."
+  },
+  {
+    id: "session-3",
+    title: "Session 3 | Types of AI — Rule-Based vs Learning-Based",
+    topics: [
+      "Rule-Based AI — If-Then logic with real examples",
+      "4 types: Simple, Decision Tree, Expert Systems, Logic-Based",
+      "Learning-Based AI — AI that improves with data",
+      "Supervised, Unsupervised, and Reinforcement Learning examples"
+    ],
+    activity: "Students write 3 If-Then rules for school situations. Then guess which type of learning matches how they learn from teachers, patterns and rewards."
+  },
+  {
+    id: "session-4",
+    title: "Session 4 | Introduction to Generative AI",
+    topics: [
+      "What is Generative AI? — AI that creates new content",
+      "Text, Images, Music and Video generation",
+      "The next-word prediction concept made simple",
+      "How ChatGPT, Gemini and Claude are different from search engines",
+      "Live demo: AI writes a poem about the school"
+    ],
+    activity: "Students shout out words — trainer types live on ChatGPT — class watches AI complete the story in real time."
+  },
+  {
+    id: "session-5",
+    title: "Session 5 | GenAI Tools Demonstration + Prompt Engineering",
+    topics: [
+      "Live text generation demo",
+      "Live image generation demo",
+      "What is a prompt? Good prompt vs bad prompt comparison live",
+      "Prompt Engineering — how to get better results from AI",
+      "Role prompting, tone setting, instruction clarity"
+    ],
+    activity: "Prompt Battle — students compete to get the best output from ChatGPT for a given task. Best prompt wins."
+  },
+  {
+    id: "session-6",
+    title: "Session 6 | Mini Project — Build an AI Application + Responsible AI",
+    topics: [
+      "What is an LLM API? — explained simply",
+      "How applications connect to AI models",
+      "Live guided build: AI Story Generator OR AI Homework Helper OR AI Announcement Generator",
+      "Responsible AI — AI is powerful but not perfect",
+      "Do not share personal data, always verify, use responsibly"
+    ],
+    activity: "Students pick a project option, observe trainer build it live, then suggest inputs and see live outputs. Mini project showcase at the end."
+  }
 ];
 
 // ── COMPONENT ────────────────────────────────────────────────
@@ -193,27 +261,24 @@ const GenAIBootcamp = () => {
           </div>
         </section>
 
-        {/* ── TIERS ──────────────────────────────────────── */}
+        {/* ── OUTCOMES ──────────────────────────────────────── */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-6 max-w-5xl">
             <div className="text-center mb-10" data-aos="fade-up">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] mb-3">Program Tiers</h2>
-              <p className="text-slate-500 text-base font-medium">Customised depth based on the grade group.</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] mb-3">Student Outcomes</h2>
+              <p className="text-slate-500 text-base font-medium">What students will achieve by the end of the day.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {TIERS.map((t, i) => (
+              {OUTCOMES.map((o, i) => (
                 <div
                   key={i}
                   data-aos="zoom-in"
                   data-aos-delay={i * 200}
                   className={`border border-slate-100 rounded-[24px] p-6 flex flex-col gap-4 shadow-xl transition-all hover:bg-slate-50/50`}
                 >
-                  <h3 className={`text-xl font-bold ${t.color}`}>{t.name}</h3>
-                  <span className={`px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest w-fit border ${t.border} ${t.bg} ${t.color}`}>
-                    {t.grade}
-                  </span>
-                  <p className="text-slate-600 text-sm leading-relaxed font-medium italic">"{t.focus}"</p>
+                  <h3 className={`text-xl font-bold ${o.color}`}>{o.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed font-medium">{o.desc}</p>
                 </div>
               ))}
             </div>
@@ -253,6 +318,20 @@ const GenAIBootcamp = () => {
             </div>
           </div>
           <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#00C365] rounded-full blur-[120px] opacity-10" />
+        </section>
+
+        {/* ── INSIDE THE PROGRAM (AGENDA) ────────────────── */}
+        <section className="py-16 bg-white relative">
+          <div className="container mx-auto px-6 max-w-5xl">
+            <div className="text-center mb-12" data-aos="fade-up">
+              <h2 className="text-2xl md:text-4xl font-black text-[#0F172A] mb-3">Inside the <span className="text-[#00C365]">Program</span></h2>
+              <p className="text-slate-500 text-base font-medium">Detailed session-by-session breakdown.</p>
+            </div>
+            
+            <div data-aos="fade-up" data-aos-delay="200">
+              <AgendaAccordion sessions={AGENDA_SESSIONS} programName="GenAI One-Day Bootcamp" />
+            </div>
+          </div>
         </section>
 
         {/* ── PROGRAM DETAILS ────────────────────────────── */}
