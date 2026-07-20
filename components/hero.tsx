@@ -80,10 +80,10 @@ export default function Hero() {
             >
               <div className="relative p-2 rounded-3xl border border-[#00C365]/20 w-full max-w-[600px] bg-white shadow-xl">
                   <div className="relative h-[350px] lg:h-[400px] w-full overflow-hidden rounded-2xl bg-gray-100">
-                      {/* CHANGED IMAGE HERE: Realistic, clear faces, natural campus interaction */}
+                      {/* CHANGED IMAGE HERE: Restored local campus image */}
                       <Image 
-                          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2670&auto=format&fit=crop" 
-                          alt="Students with clear faces collaborating"
+                          src="/images/school_session.jpg" 
+                          alt="Hynox Campus Students in Hosur"
                           fill
                           className="object-cover hover:scale-105 transition-all duration-700"
                           priority
